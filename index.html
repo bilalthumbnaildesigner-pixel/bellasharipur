@@ -1,0 +1,2296 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bella's | Restaurant & Dining | Haripur</title>
+
+<meta name="description"
+content="Bella's Restaurant Haripur — exceptional food, warm hospitality and an unforgettable dining experience.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #0b0a08;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+:root {
+    --gold: #d8ad63;
+    --gold-light: #f0ce8c;
+    --cream: #f8f0df;
+    --black: #0b0a08;
+    --black2: #11100d;
+    --card: #171511;
+    --text: #e9e4dc;
+    --muted: #9c978e;
+    --border: rgba(255,255,255,.09);
+    --green: #25d366;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #0b0a08;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+}
+
+.loader-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 45px;
+    color: var(--gold-light);
+}
+
+.loader-line {
+    width: 100px;
+    height: 2px;
+    background: var(--gold);
+    margin: 18px auto;
+    animation: loading 1.3s infinite ease-in-out;
+}
+
+@keyframes loading {
+    0%,100% {
+        transform: scaleX(.3);
+    }
+
+    50% {
+        transform: scaleX(1);
+    }
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 5000;
+    transition: .4s;
+}
+
+header.scrolled {
+    background: rgba(11,10,8,.94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 86px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--gold-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #dedbd4;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold-light);
+}
+
+.nav-cta {
+    padding: 12px 21px;
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    color: var(--gold-light) !important;
+}
+
+.nav-cta:hover {
+    background: var(--gold);
+    color: #15110a !important;
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(6,5,4,.96) 0%,
+            rgba(6,5,4,.82) 35%,
+            rgba(6,5,4,.42) 68%,
+            rgba(6,5,4,.25) 100%
+        ),
+        url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=2400&q=90")
+        center/cover no-repeat;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    right: -200px;
+    bottom: -250px;
+    background: rgba(216,173,99,.12);
+    filter: blur(100px);
+    border-radius: 50%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 80px;
+    max-width: 760px;
+}
+
+.hero-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hero-label::before {
+    content: "";
+    width: 42px;
+    height: 1px;
+    background: var(--gold);
+}
+
+.hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(58px, 8vw, 105px);
+    line-height: .94;
+    letter-spacing: -4px;
+    margin-bottom: 28px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--gold-light);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 610px;
+    color: #d0cbc3;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    min-height: 52px;
+    padding: 0 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .35s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: #17120a;
+}
+
+.btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(216,173,99,.18);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.3);
+    color: #fff;
+}
+
+.btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    transform: translateY(-3px);
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    right: 0;
+    z-index: 3;
+}
+
+.hero-info {
+    display: flex;
+    gap: 45px;
+    align-items: center;
+}
+
+.hero-stat {
+    padding-left: 15px;
+    border-left: 1px solid rgba(216,173,99,.7);
+}
+
+.hero-stat strong {
+    display: block;
+    font-size: 22px;
+}
+
+.hero-stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.scroll-indicator {
+    position: absolute;
+    right: 5%;
+    bottom: 35px;
+    writing-mode: vertical-rl;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+section {
+    padding: 110px 0;
+}
+
+.section-heading {
+    max-width: 680px;
+    margin-bottom: 60px;
+}
+
+.section-heading.center {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 18px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro {
+    background: var(--black);
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.intro-image {
+    height: 590px;
+    position: relative;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-image::before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    left: -25px;
+    bottom: -25px;
+    border: 1px solid rgba(216,173,99,.45);
+    z-index: -1;
+}
+
+.intro-text h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px,5vw,62px);
+    line-height: 1.05;
+    margin-bottom: 25px;
+}
+
+.intro-text h2 em {
+    color: var(--gold-light);
+    font-weight: 500;
+}
+
+.intro-text p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.signature {
+    margin-top: 30px;
+    font-family: "Playfair Display", serif;
+    color: var(--gold-light);
+    font-size: 25px;
+    font-style: italic;
+}
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+.menu-section {
+    background: #11100d;
+}
+
+.menu-filter {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 45px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: #aaa49c;
+    padding: 11px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gold);
+    color: #15110a;
+    border-color: var(--gold);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.menu-card {
+    background: #191713;
+    border: 1px solid var(--border);
+    transition: .4s;
+    overflow: hidden;
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(216,173,99,.45);
+}
+
+.menu-card-image {
+    height: 245px;
+    overflow: hidden;
+    position: relative;
+}
+
+.menu-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.menu-card:hover img {
+    transform: scale(1.07);
+}
+
+.menu-card-body {
+    padding: 22px;
+}
+
+.menu-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 8px;
+}
+
+.menu-card h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.price {
+    color: var(--gold-light);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.menu-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   FEATURE BANNER
+========================================================= */
+
+.feature-banner {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,7,5,.94),
+            rgba(8,7,5,.58),
+            rgba(8,7,5,.30)
+        ),
+        url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2400&q=90")
+        center/cover no-repeat;
+}
+
+.feature-content {
+    max-width: 620px;
+}
+
+.feature-content .section-label {
+    margin-bottom: 15px;
+}
+
+.feature-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(45px,6vw,72px);
+    line-height: 1.03;
+    margin-bottom: 20px;
+}
+
+.feature-content p {
+    color: #ccc5bb;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   GALLERY
+========================================================= */
+
+.gallery {
+    background: var(--black);
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr .7fr;
+    grid-template-rows: 260px 260px;
+    gap: 12px;
+}
+
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item:first-child {
+    grid-row: span 2;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .7s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.6));
+    opacity: 0;
+    transition: .4s;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   REVIEWS
+========================================================= */
+
+.reviews {
+    background: #11100d;
+}
+
+.rating-main {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.rating-number {
+    font-family: "Playfair Display", serif;
+    color: var(--gold-light);
+    font-size: 70px;
+}
+
+.stars {
+    color: var(--gold-light);
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.rating-main p {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.review-card {
+    background: #181612;
+    border: 1px solid var(--border);
+    padding: 30px;
+}
+
+.review-stars {
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.review-card p {
+    color: #c7c1b8;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.reviewer {
+    color: #fff;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact {
+    background: var(--black);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 25px;
+}
+
+.contact-box {
+    background: #171511;
+    border: 1px solid var(--border);
+    padding: 40px;
+}
+
+.contact-box h3 {
+    font-family: "Playfair Display", serif;
+    font-size: 34px;
+    margin-bottom: 30px;
+}
+
+.contact-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.contact-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(216,173,99,.3);
+    color: var(--gold-light);
+    flex-shrink: 0;
+}
+
+.contact-item small {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 3px;
+}
+
+.contact-item strong {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.map {
+    min-height: 460px;
+    width: 100%;
+    border: 0;
+    filter: grayscale(.75);
+}
+
+
+/* =========================================================
+   CTA
+========================================================= */
+
+.cta {
+    padding: 100px 0;
+    text-align: center;
+    background:
+        linear-gradient(rgba(8,7,5,.82),rgba(8,7,5,.88)),
+        url("https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=2400&q=90")
+        center/cover no-repeat;
+}
+
+.cta h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(42px,6vw,72px);
+    line-height: 1.05;
+    max-width: 750px;
+    margin: auto;
+}
+
+.cta p {
+    color: #bbb4aa;
+    margin: 20px auto 30px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: #070605;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 50px;
+}
+
+.footer-logo {
+    font-family: "Playfair Display", serif;
+    font-size: 35px;
+    color: var(--gold-light);
+    margin-bottom: 15px;
+}
+
+.footer-about {
+    color: #858078;
+    max-width: 380px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+footer h4 {
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a,
+.footer-links li {
+    color: #858078;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold-light);
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 23px;
+    text-align: center;
+    color: #55514c;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   WHATSAPP
+========================================================= */
+
+.whatsapp {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 4000;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: white;
+    font-size: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    transition: .3s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width: 950px) {
+
+    .nav-links {
+        position: absolute;
+        top: 86px;
+        left: 0;
+        width: 100%;
+        background: rgba(10,9,7,.98);
+        display: none;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .intro-image {
+        height: 500px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media(max-width: 650px) {
+
+    .container {
+        width: 88%;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .navbar {
+        height: 72px;
+    }
+
+    .nav-links {
+        top: 72px;
+    }
+
+    .hero {
+        min-height: 850px;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-info {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .hero-stat strong {
+        font-size: 18px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .intro-image {
+        height: 380px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-card-image {
+        height: 230px;
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 190px 190px 190px;
+    }
+
+    .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+
+    .contact-box {
+        padding: 27px;
+    }
+
+    .map {
+        min-height: 350px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .cta {
+        padding: 75px 0;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     LOADER
+========================================================= -->
+
+<div class="loader" id="loader">
+
+    <div class="loader-content">
+
+        <div class="loader-logo">
+            Bella's
+        </div>
+
+        <div class="loader-line"></div>
+
+        <small>HARIPUR • PAKISTAN</small>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header id="header">
+
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            Bella<span>'s</span>
+        </a>
+
+        <div class="menu-toggle" id="menuToggle">
+            ☰
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#about">Our Story</a>
+            </li>
+
+            <li>
+                <a href="#menu">Menu</a>
+            </li>
+
+            <li>
+                <a href="#gallery">Gallery</a>
+            </li>
+
+            <li>
+                <a href="#reviews">Reviews</a>
+            </li>
+
+            <li>
+                <a href="#contact" class="nav-cta">
+                    Visit Us
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+    <div class="container">
+
+        <div class="hero-content reveal">
+
+            <div class="hero-label">
+                Bella's Restaurant
+            </div>
+
+            <h1>
+                Taste the
+                <span>Extraordinary.</span>
+            </h1>
+
+            <p class="hero-description">
+                A memorable dining experience in the heart of Haripur.
+                Delicious food, warm hospitality and an atmosphere
+                made for unforgettable moments.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#menu" class="btn btn-primary">
+                    Explore Our Menu
+                </a>
+
+                <a href="tel:03361131166" class="btn btn-outline">
+                    Call Bella's
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-bottom">
+
+        <div class="container">
+
+            <div class="hero-info">
+
+                <div class="hero-stat">
+                    <strong>4.4 ★</strong>
+                    <span>Google Rating</span>
+                </div>
+
+                <div class="hero-stat">
+                    <strong>490+</strong>
+                    <span>Customer Reviews</span>
+                </div>
+
+                <div class="hero-stat">
+                    <strong>Rs 1K–4K</strong>
+                    <span>Per Person</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="scroll-indicator">
+        SCROLL TO EXPLORE
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     OUR STORY
+========================================================= -->
+
+<section class="intro" id="about">
+
+    <div class="container intro-grid">
+
+        <div class="intro-image reveal">
+
+            <img
+                src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=90"
+                alt="Elegant restaurant interior"
+            >
+
+        </div>
+
+
+        <div class="intro-text reveal">
+
+            <div class="section-label">
+                Our Story
+            </div>
+
+            <h2>
+                More than just
+                <em>dining.</em>
+            </h2>
+
+            <p>
+                At Bella's, every visit is about more than simply
+                having a meal. We bring together delicious food,
+                warm hospitality and a relaxing atmosphere.
+            </p>
+
+            <p>
+                Whether you're joining us for a casual meal,
+                spending time with family or meeting friends,
+                Bella's is a place to sit back, enjoy great food
+                and make memories.
+            </p>
+
+            <div class="signature">
+                Bella's — Haripur
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MENU
+========================================================= -->
+
+<section class="menu-section" id="menu">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="section-label">
+                Discover Our Menu
+            </div>
+
+            <h2>
+                Made for every craving.
+            </h2>
+
+            <p>
+                Explore some of the food categories available at
+                Bella's. Ask our team for today's complete menu
+                and current prices.
+            </p>
+
+        </div>
+
+
+        <div class="menu-filter">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="pizza">
+                Pizza
+            </button>
+
+            <button class="filter-btn" data-filter="burger">
+                Burgers
+            </button>
+
+            <button class="filter-btn" data-filter="steak">
+                Steaks
+            </button>
+
+            <button class="filter-btn" data-filter="pasta">
+                Pasta
+            </button>
+
+            <button class="filter-btn" data-filter="noodles">
+                Noodles
+            </button>
+
+            <button class="filter-btn" data-filter="fries">
+                Fries
+            </button>
+
+            <button class="filter-btn" data-filter="drinks">
+                Drinks
+            </button>
+
+        </div>
+
+
+        <div class="menu-grid">
+
+
+            <!-- PIZZA -->
+
+            <article class="menu-card reveal" data-category="pizza">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=90"
+                        alt="Pizza"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Pizza</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Freshly prepared pizza options for every taste.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- BURGER -->
+
+            <article class="menu-card reveal" data-category="burger">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=90"
+                        alt="Chicken burger"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Chicken Burgers</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Juicy burgers with delicious toppings and sauces.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- STEAK -->
+
+            <article class="menu-card reveal" data-category="steak">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=1200&q=90"
+                        alt="Steak"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Steaks</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        A selection of hearty steak dishes.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- PASTA -->
+
+            <article class="menu-card reveal" data-category="pasta">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=90"
+                        alt="Pasta"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Pasta</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Comforting pasta dishes prepared with care.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- NOODLES -->
+
+            <article class="menu-card reveal" data-category="noodles">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=90"
+                        alt="Noodles"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Noodles</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Flavorful noodle dishes made for a satisfying meal.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- FRIES -->
+
+            <article class="menu-card reveal" data-category="fries">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1200&q=90"
+                        alt="French fries"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Fries</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Crispy sides and loaded fries to complete your meal.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- DRINKS -->
+
+            <article class="menu-card reveal" data-category="drinks">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1200&q=90"
+                        alt="Refreshing beverages"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Beverages</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Refreshing drinks to accompany your meal.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- WINGS -->
+
+            <article class="menu-card reveal" data-category="burger">
+
+                <div class="menu-card-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1200&q=90"
+                        alt="Chicken wings"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="menu-card-body">
+
+                    <div class="menu-card-top">
+                        <h3>Wings</h3>
+                        <span class="price">Menu</span>
+                    </div>
+
+                    <p>
+                        Delicious chicken wings and savory sides.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <p style="
+            color:#777;
+            font-size:12px;
+            margin-top:28px;
+            text-align:center;
+        ">
+            * Menu categories are based on Bella's publicly listed menu information.
+            Replace the placeholder “Menu” labels with the restaurant's current prices.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FEATURE
+========================================================= -->
+
+<section class="feature-banner">
+
+    <div class="container">
+
+        <div class="feature-content reveal">
+
+            <div class="section-label">
+                The Bella's Experience
+            </div>
+
+            <h2>
+                Good food deserves
+                a beautiful setting.
+            </h2>
+
+            <p>
+                Come for the food. Stay for the atmosphere.
+                Enjoy your time at Bella's with friends and family.
+            </p>
+
+            <a href="tel:03361131166" class="btn btn-primary">
+                Call 0336 1131166
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     GALLERY
+========================================================= -->
+
+<section class="gallery" id="gallery">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+
+            <div class="section-label">
+                Gallery
+            </div>
+
+            <h2>
+                A glimpse of Bella's.
+            </h2>
+
+            <p>
+                A visual taste of the dining experience.
+            </p>
+
+        </div>
+
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=90"
+                    alt="Restaurant interior"
+                    loading="lazy"
+                >
+
+                <div class="gallery-overlay"></div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=90"
+                    alt="Pizza"
+                    loading="lazy"
+                >
+
+                <div class="gallery-overlay"></div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=90"
+                    alt="Burger"
+                    loading="lazy"
+                >
+
+                <div class="gallery-overlay"></div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?auto=format&fit=crop&w=1200&q=90"
+                    alt="Steak"
+                    loading="lazy"
+                >
+
+                <div class="gallery-overlay"></div>
+
+            </div>
+
+
+            <div class="gallery-item reveal">
+
+                <img
+                    src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=90"
+                    alt="Pasta"
+                    loading="lazy"
+                >
+
+                <div class="gallery-overlay"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     REVIEWS
+========================================================= -->
+
+<section class="reviews" id="reviews">
+
+    <div class="container">
+
+        <div class="section-heading center reveal">
+
+            <div class="section-label">
+                Customer Love
+            </div>
+
+            <h2>
+                Loved by Haripur.
+            </h2>
+
+        </div>
+
+
+        <div class="rating-main reveal">
+
+            <div class="rating-number">
+                4.4
+            </div>
+
+            <div class="stars">
+                ★★★★★
+            </div>
+
+            <p>
+                Based on 490 Google reviews
+            </p>
+
+        </div>
+
+
+        <div class="review-grid">
+
+            <div class="review-card reveal">
+
+                <div class="review-stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “A welcoming place with delicious food
+                    and a relaxing atmosphere.”
+                </p>
+
+                <div class="reviewer">
+                    Google Customer
+                </div>
+
+            </div>
+
+
+            <div class="review-card reveal">
+
+                <div class="review-stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “Bella's is known for dishes including
+                    pizza and wings and friendly staff.”
+                </p>
+
+                <div class="reviewer">
+                    Google Customer
+                </div>
+
+            </div>
+
+
+            <div class="review-card reveal">
+
+                <div class="review-stars">
+                    ★★★★★
+                </div>
+
+                <p>
+                    “A local dining option offering
+                    dine-in, takeaway and delivery.”
+                </p>
+
+                <div class="reviewer">
+                    Google Customer
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CONTACT
+========================================================= -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="section-heading reveal">
+
+            <div class="section-label">
+                Come Visit
+            </div>
+
+            <h2>
+                Find Bella's in Haripur.
+            </h2>
+
+            <p>
+                Drop by for a meal, call us for takeaway,
+                or contact us about delivery.
+            </p>
+
+        </div>
+
+
+        <div class="contact-grid">
+
+
+            <div class="contact-box reveal">
+
+                <h3>
+                    Restaurant Details
+                </h3>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        📍
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Location
+                        </small>
+
+                        <strong>
+                            Akther Nawaz Khan Plaza,
+                            opposite Puma Petrol Pump,
+                            Mandi Mor, Haripur, KPK
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Phone
+                        </small>
+
+                        <strong>
+                            <a href="tel:03361131166">
+                                0336 1131166
+                            </a>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        🍽
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Services
+                        </small>
+
+                        <strong>
+                            Dine-in • Takeaway • Delivery
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        ★
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Rating
+                        </small>
+
+                        <strong>
+                            4.4 / 5 from 490+ reviews
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="tel:03361131166"
+                    class="btn btn-primary"
+                >
+                    Call Bella's
+                </a>
+
+            </div>
+
+
+            <iframe
+                class="map reveal"
+                src="https://www.google.com/maps?q=Akther%20Nawaz%20Khan%20Plaza%20Mandi%20Mor%20Haripur%20Pakistan&output=embed"
+                loading="lazy"
+                title="Bella's Haripur location">
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+========================================================= -->
+
+<section class="cta">
+
+    <div class="container reveal">
+
+        <div class="section-label">
+            Your Table Awaits
+        </div>
+
+        <h2>
+            Make your next meal a Bella's experience.
+        </h2>
+
+        <p>
+            Visit us in Haripur or get in touch today.
+        </p>
+
+        <a
+            href="tel:03361131166"
+            class="btn btn-primary"
+        >
+            Call 0336 1131166
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+
+            <div>
+
+                <div class="footer-logo">
+                    Bella's
+                </div>
+
+                <p class="footer-about">
+                    Delicious food, warm hospitality and
+                    a relaxing atmosphere in Haripur, Pakistan.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Explore
+                </h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">Our Story</a>
+                    </li>
+
+                    <li>
+                        <a href="#menu">Menu</a>
+                    </li>
+
+                    <li>
+                        <a href="#gallery">Gallery</a>
+                    </li>
+
+                    <li>
+                        <a href="#reviews">Reviews</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Contact
+                </h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="tel:03361131166">
+                            0336 1131166
+                        </a>
+                    </li>
+
+                    <li>
+                        Haripur, KPK
+                    </li>
+
+                    <li>
+                        Dine-in
+                    </li>
+
+                    <li>
+                        Takeaway
+                    </li>
+
+                    <li>
+                        Delivery
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="copyright">
+
+            © <span id="year"></span> Bella's Haripur.
+            All rights reserved.
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =========================================================
+     WHATSAPP
+========================================================= -->
+
+<a
+    href="https://wa.me/923361131166"
+    class="whatsapp"
+    target="_blank"
+    aria-label="WhatsApp Bella's"
+>
+    ☎
+</a>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        document
+            .getElementById("loader")
+            .classList.add("hide");
+
+    }, 900);
+
+});
+
+
+/* =========================================================
+   HEADER SCROLL
+========================================================= */
+
+window.addEventListener("scroll", function() {
+
+    const header = document.getElementById("header");
+
+    if (window.scrollY > 50) {
+
+        header.classList.add("scrolled");
+
+    } else {
+
+        header.classList.remove("scrolled");
+
+    }
+
+});
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const menuToggle =
+    document.getElementById("menuToggle");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("open");
+
+});
+
+
+document
+    .querySelectorAll(".nav-links a")
+    .forEach(function(link) {
+
+        link.addEventListener("click", function() {
+
+            navLinks.classList.remove("open");
+
+        });
+
+    });
+
+
+/* =========================================================
+   MENU FILTER
+========================================================= */
+
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
+
+const menuCards =
+    document.querySelectorAll(".menu-card");
+
+
+filterButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        filterButtons.forEach(function(btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+        button.classList.add("active");
+
+        const filter =
+            button.getAttribute("data-filter");
+
+
+        menuCards.forEach(function(card) {
+
+            const category =
+                card.getAttribute("data-category");
+
+
+            if (
+                filter === "all" ||
+                category === filter
+            ) {
+
+                card.style.display = "block";
+
+                setTimeout(function() {
+
+                    card.style.opacity = "1";
+
+                }, 20);
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const observer =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(function(entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: .12
+        }
+
+    );
+
+
+document
+    .querySelectorAll(".reveal")
+    .forEach(function(element) {
+
+        observer.observe(element);
+
+    });
+
+
+/* =========================================================
+   CURRENT YEAR
+========================================================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
+```
